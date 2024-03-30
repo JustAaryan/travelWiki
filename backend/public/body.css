@@ -17,7 +17,14 @@ nav a {
     padding: 14px 16px;
     text-decoration: none;
 }
-
+.navbar{
+    position:fixed;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-size:large;
+    font-weight: bold;
+    z-index:1;
+    color:burlywood;
+}
 nav a:hover {
     background-color: #ddd;
     color: black;
@@ -67,7 +74,7 @@ section h3 {
 .tab-content.active {
     display: block;
 }
-/* #button-container {
+/*#button-container {
     position: fixed;
     top: calc(50% + 60px); /* Adjust the top position as needed *
     left: 50%;
@@ -83,8 +90,4 @@ section h3 {
     text-size-adjust: 20px;
     cursor: pointer;
     transition: box-shadow 0.15s;
-} */
-
-/* expbutton {
-    
 } */

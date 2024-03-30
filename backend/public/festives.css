@@ -15,6 +15,10 @@
   justify-content: space-around;
   margin-top: 20px;
 }
+.heading{
+  text-align: left;
+  
+}
 .item {
   width: 45%;
   margin-bottom: 20px;
