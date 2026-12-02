@@ -69,7 +69,7 @@ Browser (HTML/CSS/JS)  ⇄  Express REST API  ⇄  MongoDB Atlas
 | GET    | `/backend/index.js`  | Get reviews for a destination |
 | POST   | `/backend/index.js`  | Submit or update a review     |
 
-> ✏️ Replace these with your actual routes.
+> ✏️ Replace these with your actual routes if you intend to change the working tree.
 
 ## 🚀 Getting Started
 
@@ -80,8 +80,8 @@ Browser (HTML/CSS/JS)  ⇄  Express REST API  ⇄  MongoDB Atlas
 ### Installation
 
 ```bash
-git clone https://github.com/[username]/[repo-name].git
-cd [repo-name]
+git https://github.com/JustAaryan/travelWiki.git
+cd travelwiki
 npm install
 ```
 
@@ -89,7 +89,7 @@ Create a `.env` file in the project root (see `.env.example`):
 
 ```env
 PORT=3000
-MONGO_URI=your_mongodb_atlas_connection_string
+MONGO_URI=your_mongodb_atlas_connection_string ## Should hide the value and use alternative key instead.
 JWT_SECRET=your_secret_key
 ```
 
