@@ -1,7 +1,7 @@
 const crypto = require("crypto");
 const mongoose = require("mongoose");
 
-const MONGODB_URI = process.env.MONGODB_URI || "mongodb+srv://aryan981396:hzTd5WieuSjUfjiU@cluster0.u9ptne7.mongodb.net/";
+const MONGODB_URI = process.env.MONGODB_URI || "mongodb+srv://aryan9813961:hzTd5WieuSjUfjiU@cluster0.u9ptne7.mongodb.net/";
 
 if (mongoose.connection.readyState === 0) {
     mongoose.connect(MONGODB_URI, { serverSelectionTimeoutMS: 4000 })
