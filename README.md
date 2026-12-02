@@ -4,7 +4,7 @@ After traversing to the 'backend' folder, run 'npm install'.
 
 A Wikipedia-style travel guide to Nepal. Explore curated destinations and festivals, create an account, and share ratings and reviews with other travelers. This was my **first college project, designed and built entirely on my own**.
 
-[🔗 Live Demo](travelwiki.onrender.com) · [🎥 Demo Video](https://youtu.be/T9a80tcRP4U?si=PE7TtNaZsxrurXaE)
+[🔗 Live Demo](https://travelwiki.onrender.com/) · [🎥 Demo Video](https://youtu.be/T9a80tcRP4U?si=PE7TtNaZsxrurXaE)
 
 
 > **Try it:** sign up with any username, or log in with the demo account `[Test]` / `[123456]`.
