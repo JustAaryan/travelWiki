@@ -1,5 +1,3 @@
-# travelWiki
-After traversing to the 'backend' folder, run 'npm install'.
 # 🏔️ travelWiki – Nepal Sanctuary
 
 A Wikipedia-style travel guide to Nepal. Explore curated destinations and festivals, create an account, and share ratings and reviews with other travelers. This was my **first college project, designed and built entirely on my own**.
