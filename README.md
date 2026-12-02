@@ -4,7 +4,7 @@ After traversing to the 'backend' folder, run 'npm install'.
 
 A Wikipedia-style travel guide to Nepal. Explore curated destinations and festivals, create an account, and share ratings and reviews with other travelers. This was my **first college project, designed and built entirely on my own**.
 
-[🔗 Live Demo]([travelwiki.onrender.com]) · [🎥 Demo Video]([https://youtu.be/T9a80tcRP4U?si=PE7TtNaZsxrurXaE])
+[🔗 Live Demo](travelwiki.onrender.com) · [🎥 Demo Video](https://youtu.be/T9a80tcRP4U?si=PE7TtNaZsxrurXaE)
 
 
 > **Try it:** sign up with any username, or log in with the demo account `[Test]` / `[123456]`.
@@ -64,10 +64,10 @@ Browser (HTML/CSS/JS)  ⇄  Express REST API  ⇄  MongoDB Atlas
 
 | Method | Endpoint             | Description                   |
 |--------|----------------------|-------------------------------|
-| POST   | `/api/auth/register` | Create a new account          |
-| POST   | `/api/auth/login`    | Sign in                       |
-| GET    | `/api/reviews/:id`   | Get reviews for a destination |
-| POST   | `/api/reviews`       | Submit or update a review     |
+| POST   | `/backend/index.js`  | Create a new account          |
+| POST   | `/backend/index.js`  | Sign in                       |
+| GET    | `/backend/index.js`  | Get reviews for a destination |
+| POST   | `/backend/index.js`  | Submit or update a review     |
 
 > ✏️ Replace these with your actual routes.
 
@@ -110,13 +110,13 @@ Open `http://localhost:3000` in your browser.
 
 ## 🔮 Future Improvements
 
-- Search and filter destinations
+- Search Implementation
 - Image uploads with reviews
 - Delete your own reviews
 - Admin panel to add and manage destinations
-- Migrate the frontend to React
+- Migrate the frontend to React or Three.js
 
 ## 👤 Author
 
-**[Your Name]**
-[LinkedIn]([LINKEDIN_URL]) · [Email](mailto:[EMAIL]) · [Portfolio]([PORTFOLIO_URL])
+**JustAaryan**
+[LinkedIn]([LINKEDIN_URL]) · [Email](mailto:aryan981396@gmail.com) · [Portfolio]([PORTFOLIO_URL])
