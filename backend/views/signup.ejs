@@ -3,39 +3,77 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/signup.css">
-
-
-    <title>Register</title>
-<!-- <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script> -->
+    <title>Join travelWiki · Register</title>
+    <link rel="stylesheet" href="/vita-theme.css">
 </head>
 <body>
-    <h2>Sign Up</h2>
-    <form action="signup.ejs" method="post">
-        <input type="text" name="name" placeholder="Username" required>
-        <input type="email" name="email" placeholder="Email" required>
-        <input type="password" name="password" placeholder="Password" required>
-        <h3>Choose Your Ling</h3>
-        <label for="male">Male</label>
-        <input type="radio" id="male" name="gender" value="male" required>
+    <%- include('partials/navbar') %>
 
-        <label for="female">Female</label>
-        <input type="radio" id="female" name="gender" value="female" required>
+    <main class="auth-shell">
+        <section class="auth-panel">
+            <div class="auth-panel-inner">
+                <span class="eyebrow">Create Account</span>
+                <h1 class="serif-display">Begin your <em>journey</em>.</h1>
+                <p class="auth-subtitle">Join fellow travelers sharing authentic guides and reviews across Nepal.</p>
 
-        <label for="other">Other</label>
-        <input type="radio" id="other" name="gender" value="other" required>
-        
-        <button type="submit" onclick="button()">Sign Up</button>
-    </form>
-    <script>
-        function button()
-        {
-            alert("You are Registered Successfully");
-        }
-    </script>
+                <% if (error) { %>
+                    <div class="alert-banner alert-error" role="alert">
+                        <%= error %>
+                    </div>
+                <% } %>
+
+                <form action="/signup.ejs" method="POST">
+                    <div class="form-group">
+                        <label for="signup-name">Username</label>
+                        <input type="text" id="signup-name" name="name" class="form-control" placeholder="Choose a username" minlength="2" maxlength="50" autocomplete="username" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signup-email">Email</label>
+                        <input type="email" id="signup-email" name="email" class="form-control" placeholder="you@example.com" autocomplete="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signup-password">Password</label>
+                        <input type="password" id="signup-password" name="password" class="form-control" placeholder="At least 6 characters" minlength="6" autocomplete="new-password" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Gender</label>
+                        <div class="gender-pills">
+                            <div class="gender-option">
+                                <input type="radio" id="male" name="gender" value="male" required>
+                                <label for="male">Male</label>
+                            </div>
+                            <div class="gender-option">
+                                <input type="radio" id="female" name="gender" value="female" required>
+                                <label for="female">Female</label>
+                            </div>
+                            <div class="gender-option">
+                                <input type="radio" id="other" name="gender" value="other" required>
+                                <label for="other">Other</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width:100%; margin-top:8px;">
+                        Create Account
+                    </button>
+                </form>
+
+                <p style="margin-top:22px; font-size:0.9rem; color:var(--ink-muted); text-align:center;">
+                    Already have an account? <a href="/login.ejs" style="color:var(--green-deep); font-weight:600; text-decoration:underline;">Sign in</a>
+                </p>
+            </div>
+        </section>
+
+        <aside class="auth-visual">
+            <img src="/tilcho2.jpeg" alt="High Himalayan alpine ridge near Tilicho">
+            <div class="auth-quote">
+                <blockquote>&ldquo;Preserve the past, celebrate the present, and tread lightly.&rdquo;</blockquote>
+                <span style="font-size:0.86rem; opacity:0.85;">Annapurna Conservation Region</span>
+            </div>
+        </aside>
+    </main>
 </body>
 </html>
-
-
-
- 

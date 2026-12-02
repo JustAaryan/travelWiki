@@ -1,190 +1,313 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TravelWiki</title>
-    <link rel="stylesheet" href="/head.css">
-    <link rel="stylesheet" href="/body.css">
-    <link rel="stylesheet" href="/signin.css">
-    <link rel="stylesheet" href="/animation.css">
-    <link rel="stylesheet" href="/textanimation.css">
-    <link rel="stylesheet" href="/footer.css">
-
+    <title>travelWiki · Mindful Journeys Across Nepal</title>
+    <link rel="stylesheet" href="/vita-theme.css">
 </head>
-
 <body>
-    <div class="slideshow-container">
-        <img class="mySlides active" src="ktm.jpeg" alt="Error Kathmandu">
-        <img class="mySlides" src="pok.jpeg" alt="Error Pokhara">
-        <img class="mySlides" src="must.jpeg" alt="Error Mustang">
-        <img class="mySlides" src="bhak.jpeg" alt="Error Bhaktapur">
+    <%- include('partials/navbar') %>
 
-        <header class="navbar">
-            <h1>TravelWiki</h1>
-            <!-- <a href="./login.ejs">
-            <button class="signin">Sign in</button>
-            </a> -->
-            <nav>
-                <a href="#home">Home</a>
-                <a href="blog.ejs">Places</a>
-                <a href="fesabout.ejs">Festivals</a>
-                <a href="socials.ejs">About Us</a>
-            </nav>
-        </header>
-    
-       
+    <main>
+        <!-- HERO SECTION -->
+        <section class="hero-section">
+            <div class="vita-container">
+                <div class="hero-frame">
+                    <img src="/hero.jpg" alt="Himalayan mountain landscape in Nepal" class="hero-bg-img">
+                    <div class="hero-overlay"></div>
 
-        <div class="button-container">
-            <button onclick="button()">Search</button>
-            <div class="dropdowns">
-                <select id="dropdown1">
-                    <option value="">Select the Occasion</option>
-                    <option value="option1_value1">
-                            Family Trip</option>
-                    <option value="option1_value2">Children Trip</option>
-                    <option value="option1_value3">Couple Date</option>
-                    <option value="option1_value3">Relaxing Trip</option>
-                </select>
-                <select id="dropdown2">
-                    <option value="">Select No of People</option>
-                    <option value="option2_value1">1</option>
-                    <option value="option2_value2">2</option>
-                    <option value="option2_value3">3</option>
-                    <option value="option2_value3">4</option>
-                </select>
-        </div>
-    </div>
-    
-   
-  
-       
-       
-        
-   <!--header>
-        <h1>TravelWiki</h1>
-         <a href="./login.ejs">
-        <button class="signin">Sign in</button>
-        </a>
-    </header>
+                    <div class="hero-content">
+                        <div>
+                            <span class="hero-badge">Curated Himalayan Travel Sanctuary</span>
+                            <h1 class="hero-title">Discover Nepal, <em>mindfully</em> curated.</h1>
+                            <p class="hero-type-line" id="text-container">Welcome to travelWiki.</p>
 
-    <nav class="navbar">
-        <a href="#home">Home</a>
-        <a href="blog.ejs">Places</a>
-        <a href="fesabout.ejs">Festivals</a>
-        <a href="socials.ejs">About Us</a>
-    </nav-->
+                            <form class="hero-search-bar" id="heroSearchForm" onsubmit="handleHeroSearch(event)">
+                                <div class="hero-field">
+                                    <label for="dropdown1">Province</label>
+                                    <select id="dropdown1" name="dp1" onchange="populateDropdown2()">
+                                        <option value="">Select Province</option>
+                                        <% provinces.forEach(function(prov) { %>
+                                            <option value="<%= prov.value %>"><%= prov.label %></option>
+                                        <% }); %>
+                                    </select>
+                                </div>
 
-    <!-- <footer> /* font-size: clamp(36px,8vw,65px);
-        <p>&copy; Aryan Travelwiki Design. All rights reserved.</p>
-    </footer>-->
-    <div id="text-container"></div>
-    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+                                <div class="hero-field">
+                                    <label for="dropdown2">Destination</label>
+                                    <select id="dropdown2" name="dp2" disabled>
+                                        <option value="">Choose a province first</option>
+                                    </select>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary" style="height:100%; padding: 14px 28px;">
+                                    Explore Place
+                                </button>
+                            </form>
+                        </div>
+
+                        <div class="hero-stats-card">
+                            <div>
+                                <div class="hero-stat-num">14+</div>
+                                <div class="hero-stat-label">Curated Sanctuaries &amp; Parks</div>
+                            </div>
+                            <div>
+                                <div class="hero-stat-num">7</div>
+                                <div class="hero-stat-label">Provinces Mapped</div>
+                            </div>
+                            <div>
+                                <div class="hero-stat-num">4</div>
+                                <div class="hero-stat-label">UNESCO Heritage Highlights</div>
+                            </div>
+                            <div>
+                                <div class="hero-stat-num">100%</div>
+                                <div class="hero-stat-label">Community Traveler Reviews</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EDITORIAL PILLARS -->
+        <section class="editorial-section">
+            <div class="vita-container">
+                <div class="section-header">
+                    <div>
+                        <span class="eyebrow">Travel Philosophy</span>
+                        <h2 class="section-title serif-display">Three ways to experience <em>living</em> heritage.</h2>
+                    </div>
+                    <p class="section-desc">From high-altitude glacial lakes to ancient Newar courtyards and lowland wildlife sanctuaries, navigate Nepal by what moves you.</p>
+                </div>
+
+                <div class="pillars-grid">
+                    <a href="/blog.ejs?category=Mountains+%26+Treks" class="pillar-card">
+                        <div class="pillar-img-wrap">
+                            <img src="/mountain.jpg" alt="Snow-covered Himalayan peaks">
+                        </div>
+                        <div class="pillar-body">
+                            <div class="pillar-num">01 / Altitude &amp; Stillness</div>
+                            <h3>Himalayan Trails</h3>
+                            <p>Trek beneath Everest, cross Thorung La Pass, or reflect beside the sapphire waters of Rara and Tilicho.</p>
+                        </div>
+                    </a>
+
+                    <a href="/blog.ejs?category=Sacred+%26+Heritage" class="pillar-card">
+                        <div class="pillar-img-wrap">
+                            <img src="/pashupatinath.jpg" alt="Sacred temple architecture in Nepal">
+                        </div>
+                        <div class="pillar-body">
+                            <div class="pillar-num">02 / Architecture &amp; Devotion</div>
+                            <h3>Sacred Valleys</h3>
+                            <p>Walk centuries-old brick squares in Bhaktapur, the ghats of Pashupatinath, Janakpur, and peaceful Lumbini.</p>
+                        </div>
+                    </a>
+
+                    <a href="/blog.ejs?category=Wildlife+%26+Nature" class="pillar-card">
+                        <div class="pillar-img-wrap">
+                            <img src="/tilicho.jpg" alt="Alpine lake surrounded by peaks">
+                        </div>
+                        <div class="pillar-body">
+                            <div class="pillar-num">03 / Untamed Ecosystems</div>
+                            <h3>Wilderness Reserves</h3>
+                            <p>Explore riverine grasslands in Bardia, Koshi Tappu, Khaptad's rolling Patans, and Shuklaphanta savannas.</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- BENTO DESTINATIONS -->
+        <section class="editorial-section" style="padding-top: 16px;">
+            <div class="vita-container">
+                <div class="section-header">
+                    <div>
+                        <span class="eyebrow">Curated Destinations</span>
+                        <h2 class="section-title serif-display">Iconic places, <em>reviewed</em> by travelers.</h2>
+                    </div>
+                    <a href="/blog.ejs" class="btn btn-secondary">Browse All 14 Places &rarr;</a>
+                </div>
+
+                <div class="bento-grid">
+                    <a href="/blog.ejs?dp1=Province1&dp2=Sagarmatha+National+Park" class="bento-card bento-wide">
+                        <img src="/sagnp.jpg" alt="Sagarmatha National Park">
+                        <div class="bento-meta">
+                            <span class="bento-tag">Province 1 · UNESCO Sanctuary</span>
+                            <h3>Sagarmatha National Park</h3>
+                            <p>Home to Mount Everest (8,848 m), glacial valleys, and four centuries of Sherpa mountain culture.</p>
+                        </div>
+                    </a>
+
+                    <a href="/blog.ejs?dp1=Province4&dp2=Pokhara" class="bento-card bento-tall">
+                        <img src="/pokh.jpg" alt="Pokhara lakeside">
+                        <div class="bento-meta">
+                            <span class="bento-tag">Province 4 · Lake &amp; Peaks</span>
+                            <h3>Pokhara Valley</h3>
+                            <p>Serene lake reflections framed by the Annapurna and Machapuchare massif.</p>
+                        </div>
+                    </a>
+
+                    <a href="/blog.ejs?dp1=Province3&dp2=Bhaktapur+Durbar+Square" class="bento-card">
+                        <img src="/bkt.jpg" alt="Bhaktapur Durbar Square">
+                        <div class="bento-meta">
+                            <span class="bento-tag">Province 3 · Living Art</span>
+                            <h3>Bhaktapur Square</h3>
+                            <p>Masterwork Newar woodcarving and the iconic Nyatapola pagoda.</p>
+                        </div>
+                    </a>
+
+                    <a href="/blog.ejs?dp1=Province5&dp2=Lumbini" class="bento-card">
+                        <img src="/lumbini4.jpg" alt="Lumbini sacred garden">
+                        <div class="bento-meta">
+                            <span class="bento-tag">Province 5 · Pilgrimage</span>
+                            <h3>Lumbini Garden</h3>
+                            <p>The tranquil birthplace of Lord Buddha and the ancient Ashoka Pillar.</p>
+                        </div>
+                    </a>
+
+                    <a href="/blog.ejs?dp1=Province6&dp2=Bardia+National+Park" class="bento-card">
+                        <img src="/chitwannp.jpg" alt="Terai wildlife reserve">
+                        <div class="bento-meta">
+                            <span class="bento-tag">Terai · Conservation</span>
+                            <h3>Wild Lowlands</h3>
+                            <p>Grasslands and river corridors sheltering rhinos, tigers, and dolphins.</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- FESTIVALS DARK FOREST BAND -->
+        <section class="vita-container">
+            <div class="forest-band">
+                <div class="section-header">
+                    <div>
+                        <span class="eyebrow">Cultural Calendar</span>
+                        <h2 class="section-title serif-display">Celebrate Nepal's <em>timeless</em> festivals.</h2>
+                    </div>
+                    <a href="/fesabout.ejs" class="btn btn-ivory">Explore Festivals &rarr;</a>
+                </div>
+
+                <div class="festival-strip">
+                    <a href="/fesabout.ejs" class="festival-mini">
+                        <img src="/maghi.jpg" alt="Maghi Parva celebration">
+                        <div class="festival-mini-body">
+                            <h4>Maghi Parva</h4>
+                            <p>Tharu New Year marked by Naya Aago bonfires and community renewal.</p>
+                        </div>
+                    </a>
+
+                    <a href="/fesabout.ejs" class="festival-mini">
+                        <img src="/holi.jpg" alt="Dhurheri Holi festival">
+                        <div class="festival-mini-body">
+                            <h4>Dhurheri (Holi)</h4>
+                            <p>Sacred embers, spring colors, and festive renewal across the Terai.</p>
+                        </div>
+                    </a>
+
+                    <a href="/fesabout.ejs" class="festival-mini">
+                        <img src="/indra-Jatra.jpg" alt="Indra Jatra celebration">
+                        <div class="festival-mini-body">
+                            <h4>Indra Jatra</h4>
+                            <p>Kathmandu Valley's historic chariot procession and masked dances.</p>
+                        </div>
+                    </a>
+
+                    <a href="/fesabout.ejs" class="festival-mini">
+                        <img src="/lakhe.jpg" alt="Lakhe traditional dance">
+                        <div class="festival-mini-body">
+                            <h4>Lakhe Heritage</h4>
+                            <p>Fierce guardian masks and rhythmic Newar drum processions.</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <%- include('partials/footer') %>
+
     <script>
-       // JavaScript for slideshow functionality
-       var texts = [
-            "Welcome to our website.",
-            "Popular Destinations",
-            "Your Choices/Preferences.",
-            "Different Festivals and Occasions"
-            // Add more texts as needed
-        ];
+        var provinceMap = {
+            <% provinces.forEach(function(prov, idx) { %>
+                "<%= prov.value %>": <%- JSON.stringify(prov.places) %><%= idx < provinces.length - 1 ? "," : "" %>
+            <% }); %>
+        };
 
-        var currentTextIndex = 0;
-        var currentText = '';
-        var letterIndex = 0;
+        function populateDropdown2() {
+            var dp1 = document.getElementById("dropdown1").value;
+            var dropdown2 = document.getElementById("dropdown2");
+            dropdown2.innerHTML = "";
 
-        function typeText() {
-            if (letterIndex < texts[currentTextIndex].length) {
-                currentText += texts[currentTextIndex][letterIndex];
-                document.getElementById('text-container').innerHTML = currentText + '|';
-                letterIndex++;
-                setTimeout(typeText, 50); // Adjust the typing speed here
-            } else {
-                setTimeout(eraseText, 1000); // Wait before erasing
-            }
-        }
-
-        function eraseText() {
-            if (letterIndex > 0) {
-                currentText = currentText.slice(0, -1);
-                document.getElementById('text-container').innerHTML = currentText + '|';
-                letterIndex--;
-                setTimeout(eraseText, 30); // Adjust the erasing speed here
-            } else {
-                currentTextIndex = (currentTextIndex + 1) % texts.length;
-                setTimeout(typeText, 500); // Wait before typing the next text
-            }
-        }
-
-        function showSlides() {
-            var slides = document.getElementsByClassName("mySlides");
-
-            for (var i = 0; i < slides.length; i++) {
-                slides[i].style.opacity = 0;
+            if (!dp1 || !provinceMap[dp1]) {
+                var placeholder = document.createElement("option");
+                placeholder.value = "";
+                placeholder.text = "Choose a province first";
+                dropdown2.appendChild(placeholder);
+                dropdown2.disabled = true;
+                return;
             }
 
-            slideIndex++;
-            if (slideIndex > slides.length) {
-                slideIndex = 1;
-            }
-
-            slides[slideIndex - 1].style.opacity = 1;
-
-            setTimeout(showSlides, 3000); // Change 3000 to your desired interval
-        }
-        // function button()
-        // {
-        //     window.location.href ='login.ejs';
-        //     alert('Sign in');
-        // }
-
-        var slideIndex = 0;
-        showSlides();
-        typeText(); // Start the text typing animation
-
-      
-
-        // Close dropdown menu when clicking outside
-        window.addEventListener('click', function(event) {
-            const dropdowns = document.querySelectorAll('.dropdown');
-            dropdowns.forEach(dropdown => {
-                if (!dropdown.contains(event.target)) {
-                    const menus = dropdown.querySelectorAll('.menu');
-                    menus.forEach(menu => {
-                        menu.style.display = 'none';
-                    });
-                }
+            provinceMap[dp1].forEach(function (placeName) {
+                var option = document.createElement("option");
+                option.value = placeName;
+                option.text = placeName;
+                dropdown2.appendChild(option);
             });
-        });
-
-        // Function for search button (replace with actual functionality)
-        function button() {
-            alert('Search button clicked!');
+            dropdown2.disabled = false;
         }
-        function search() {
-    var dropdown1 = document.getElementById("dropdown1");
-    var dropdown2 = document.getElementById("dropdown2");
-    var selectedOption1 = dropdown1.options[dropdown1.selectedIndex].value;
-    var selectedOption2 = dropdown2.options[dropdown2.selectedIndex].value;
 
-    // Perform search based on selected options
-    var searchQuery = selectedOption1 + " " + selectedOption2; // Combine selected options for search query
-    displaySearchResults(searchQuery);
-}
+        function handleHeroSearch(event) {
+            event.preventDefault();
+            var dp1 = document.getElementById("dropdown1").value;
+            var dp2 = document.getElementById("dropdown2").value;
 
-function displaySearchResults(query) {
-    // This is a placeholder function to simulate search results display
-    var resultsDiv = document.getElementById("searchResults");
-    resultsDiv.innerHTML = "<h2>Search Results</h2><p>Showing results for: " + query + "</p>";
-    // You can implement actual search functionality here and update resultsDiv accordingly
-}
+            if (dp1 && dp2) {
+                window.location.href = "/blog.ejs?dp1=" + encodeURIComponent(dp1) + "&dp2=" + encodeURIComponent(dp2);
+            } else {
+                window.location.href = "/blog.ejs";
+            }
+        }
 
+        (function () {
+            var texts = [
+                "Explore Himalayan sanctuaries and sacred valleys.",
+                "Discover 14 curated destinations across 7 provinces.",
+                "Celebrate living festivals and local traditions.",
+                "Read and share authentic traveler reviews."
+            ];
+            var textEl = document.getElementById("text-container");
+            var idx = 0;
+            var charIdx = 0;
+            var current = "";
 
+            function typeText() {
+                if (!textEl) return;
+                if (charIdx < texts[idx].length) {
+                    current += texts[idx][charIdx++];
+                    textEl.textContent = current;
+                    setTimeout(typeText, 42);
+                } else {
+                    setTimeout(eraseText, 1800);
+                }
+            }
+
+            function eraseText() {
+                if (!textEl) return;
+                if (charIdx > 0) {
+                    current = current.slice(0, -1);
+                    charIdx--;
+                    textEl.textContent = current || "\u00A0";
+                    setTimeout(eraseText, 24);
+                } else {
+                    idx = (idx + 1) % texts.length;
+                    setTimeout(typeText, 400);
+                }
+            }
+
+            typeText();
+        })();
     </script>
-    
-
 </body>
-
 </html>

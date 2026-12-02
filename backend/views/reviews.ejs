@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= place.name %> · Reviews · travelWiki</title>
+    <link rel="stylesheet" href="/vita-theme.css">
+</head>
+<body>
+    <%- include('partials/navbar') %>
+
+    <main>
+        <section class="page-hero-banner">
+            <div class="vita-container">
+                <div class="page-hero-grid">
+                    <div>
+                        <a href="/blog.ejs" style="font-size:0.86rem; font-weight:600; color:var(--green-sage); display:inline-block; margin-bottom:10px;">
+                            &larr; Back to All Places
+                        </a>
+                        <h1 class="section-title serif-display" style="font-size: clamp(2.2rem, 4vw, 3.4rem);">
+                            <%= place.name %> <em>Reviews</em>
+                        </h1>
+                        <p style="color:var(--ink-muted); margin-top:6px;"><%= place.provinceLabel %> &middot; <%= place.category %></p>
+                    </div>
+
+                    <div style="display:flex; gap:14px; align-items:center; flex-wrap:wrap;">
+                        <div style="background:var(--bg-ivory); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:14px 22px; text-align:center;">
+                            <div style="font-family:var(--font-serif); font-size:2rem; font-weight:600; color:var(--green-deep); line-height:1;">
+                                <%= avgRating ? avgRating + ' / 5' : 'New' %>
+                            </div>
+                            <div style="font-size:0.78rem; color:var(--ink-muted); margin-top:4px;">
+                                <%= reviews.length %> <%= reviews.length === 1 ? 'Traveler Review' : 'Traveler Reviews' %>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="vita-container">
+            <% if (dbUnavailable) { %>
+                <div class="alert-banner alert-error" style="margin-top:24px;">
+                    Review storage is temporarily offline because the MongoDB database is not reachable right now.
+                </div>
+            <% } %>
+
+            <div class="reviews-layout">
+                <div>
+                    <% if (reviews.length === 0) { %>
+                        <div class="review-card" style="text-align:center; padding: 48px 24px;">
+                            <h2 class="serif-display" style="font-size:1.9rem; color:var(--green-deep); margin-bottom:8px;">
+                                No reviews yet
+                            </h2>
+                            <p style="color:var(--ink-muted);">
+                                Be the first traveler to share an honest note about <%= place.name %>.
+                            </p>
+                        </div>
+                    <% } else { %>
+                        <% reviews.forEach(function(review) { %>
+                            <article class="review-card">
+                                <div class="review-card-top">
+                                    <div class="reviewer-meta">
+                                        <span class="reviewer-avatar"><%= (review.username || 'T').charAt(0) %></span>
+                                        <div>
+                                            <div style="font-weight:600; color:var(--green-deep);"><%= review.username %></div>
+                                            <div style="font-size:0.78rem; color:var(--ink-muted);">Verified Community Traveler</div>
+                                        </div>
+                                    </div>
+                                    <span class="rating-pill">&#9733; <%= review.rating %> / 5</span>
+                                </div>
+                                <p style="color:var(--ink); line-height:1.65;"><%= review.comment %></p>
+                            </article>
+                        <% }); %>
+                    <% } %>
+                </div>
+
+                <aside class="review-sidebar-card">
+                    <div class="place-preview-mini">
+                        <img src="<%= place.image %>" alt="<%= place.name %>">
+                    </div>
+                    <h2 class="serif-display" style="font-size:1.7rem; color:var(--green-deep); margin-bottom:8px;">
+                        <%= user ? 'Write or Update Your Review' : 'Leave a Traveler Review' %>
+                    </h2>
+                    <% if (place.summary) { %>
+                        <p style="font-size:0.88rem; color:var(--ink-muted); margin-bottom:18px;"><%= place.summary %></p>
+                    <% } %>
+
+                    <% if (user) { %>
+                        <form action="/reviews" method="POST">
+                            <input type="hidden" name="collectionName" value="<%= collectionName %>">
+                            <div class="form-group">
+                                <label for="rating">Rating (1 to 5)</label>
+                                <input type="number" id="rating" name="rating" min="1" max="5" value="5" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="comment">Your Comment</label>
+                                <textarea id="comment" name="comment" rows="4" class="form-control" placeholder="Share highlights, timing tips, or trail conditions..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width:100%;">Publish Review</button>
+                        </form>
+                    <% } else { %>
+                        <p style="font-size:0.9rem; color:var(--ink-muted); margin-bottom:16px;">
+                            Sign in to publish your rating and help fellow travelers plan their route.
+                        </p>
+                        <a href="/login.ejs" class="btn btn-primary" style="width:100%;">Sign In to Review</a>
+                    <% } %>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <%- include('partials/footer') %>
+</body>
+</html>

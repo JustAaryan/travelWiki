@@ -9,7 +9,7 @@
   direction: ltr;
 
 } */
-.container {
+/* .container {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-around;
@@ -32,10 +32,70 @@
   max-width: 100%;
   height: auto;
   border-radius: 5px;
+}*/
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: rgb(138, 123, 123);
 }
+.container {
+  max-width: 800 px;
+  margin: 0 auto;
+  padding: 20px;
+}
+.item {
+  margin-bottom: 40px;
+}
+
+.image-container {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.image-container h1 {
+  position: absolute;
+  top: 50px;
+  left: 10px;
+  color: #fff;
+  background-color: rgba(0, 0, 0, 0.5);
+  padding: 5px 10px;
+  border-radius: 5px;
+}
+
+.image-container img {
+  width: 90%;
+  height: auto;
+  transition: transform 0.3s ease;
+  padding-top: 40px;
+}
+
+.image-container:hover img {
+  transform: scale(1.1);
+}
+
 .description {
   margin-top: 10px;
   display: none; /* Initially hide the full description */
+}
+.review-form {
+  margin-top: 20px;
+}
+.review-form button[type="submit"] {
+  background-color: #28a745;
+}
+
+.review-form button[type="submit"]:hover {
+  background-color: #218838;
+}
+
+.review-form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
 }
 button {
   margin-top: 10px;
@@ -53,4 +113,105 @@ button:hover {
 
 .hidden {
   display: block;
+} 
+
+
+
+
+
+/* Header styles */
+header {
+  position: fixed;
+  width: 100%;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  padding: 0 10px;
+  background-color: #fff;
+}
+
+.navbar {
+  display: flex;
+  padding: 22px 0;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  justify-content: space-between;
+}
+
+.navbar .hamburger-btn {
+  display: none;
+  color: #001309;
+  cursor: pointer;
+  font-size: 1.5rem;
+}
+
+.navbar .logo {
+  gap: 10px;
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.navbar .logo img {
+  width: 40px;
+  border-radius: 50%;
+}
+
+.navbar .logo h2 {
+  color: #4b3939;
+  font-weight: 600;
+  font-size: 1.7rem;
+}
+
+.navbar .links {
+  display: flex;
+  gap: 35px;
+  list-style: none;
+  align-items: center;
+}
+
+.navbar .close-btn {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  display: none;
+  color: #000;
+  cursor: pointer;
+}
+
+.navbar .links a {
+  color: #000;
+  font-size: 1.1rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: 0.1s ease;
+}
+
+.navbar .links a:hover {
+  color: #007bff;
+}
+@media (max-width: 768px) {
+  .links {
+      display: none;
+      flex-direction: column;
+      position: absolute;
+      top: 60px;
+      left: 0;
+      width: 100%;
+      background-color: #333;
+      padding: 20px;
+      box-sizing: border-box;
+  }
+  .links li {
+    margin: 10px 0;
+}
+
+.hamburger-btn {
+    display: block;
+}
+
+.close-btn {
+    display: none;
+}
 }

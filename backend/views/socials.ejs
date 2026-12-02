@@ -3,10 +3,91 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Socials</title>
+    <title>About Us · travelWiki</title>
+    <link rel="stylesheet" href="/vita-theme.css">
 </head>
 <body>
-    <a href="nec.edu.np">College</a>
-    <a href="https://www.facebook.com/profile.php?id=Aryan Jha">Facebook</a>
+    <%- include('partials/navbar') %>
+
+    <main>
+        <section class="vita-container">
+            <div class="about-split">
+                <div class="about-visual">
+                    <img src="/aboutimg.png" alt="travelWiki cultural storytelling illustration">
+                </div>
+
+                <div>
+                    <span class="eyebrow">Our Story &amp; Mission</span>
+                    <h1 class="section-title serif-display" style="font-size: clamp(2.3rem, 4vw, 3.5rem); margin-bottom: 18px;">
+                        Preserve the Past, <em>Celebrate</em> the Present.
+                    </h1>
+                    <p style="color:var(--ink-muted); font-size:1.02rem; line-height:1.75; margin-bottom:20px;">
+                        In our vibrant community, under the invaluable guidance of our supervisor, our trio fervently advocates for our local culture through an academic endeavor. With dedication, we weave traditional music, dance, art, sacred heritage, and landscapes into a dynamic celebration—sparking curiosity and fostering pride.
+                    </p>
+                    <p style="color:var(--ink-muted); font-size:1rem; line-height:1.75; margin-bottom:28px;">
+                        As cultural ambassadors, we strive to instill a deep appreciation for Nepal's living heritage in future generations, ensuring its enduring legacy across every province.
+                    </p>
+
+                    <div style="display:flex; gap:12px; flex-wrap:wrap;">
+                        <a href="/blog.ejs" class="btn btn-primary">Explore Places</a>
+                        <a href="/fesabout.ejs" class="btn btn-secondary">Discover Festivals</a>
+                    </div>
+
+                    <div class="social-row" aria-label="Community links">
+                        <a href="/wiki" class="social-pill" title="Home">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                        </a>
+                        <a href="/blog.ejs" class="social-pill" title="Destinations">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="3"></circle><path d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 7 8 11.7z"></path></svg>
+                        </a>
+                        <a href="/fesabout.ejs" class="social-pill" title="Festivals">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="editorial-section" style="padding-top: 12px;">
+            <div class="vita-container">
+                <div class="pillars-grid">
+                    <div class="pillar-card">
+                        <div class="pillar-img-wrap">
+                            <img src="/mustang.jpg" alt="Mustang valley heritage">
+                        </div>
+                        <div class="pillar-body">
+                            <div class="pillar-num">Pillar 01</div>
+                            <h3>Cultural Stewardship</h3>
+                            <p>Documenting regional traditions, languages, and sacred architecture with respect for local communities.</p>
+                        </div>
+                    </div>
+
+                    <div class="pillar-card">
+                        <div class="pillar-img-wrap">
+                            <img src="/tharu2.jpg" alt="Traditional cultural attire">
+                        </div>
+                        <div class="pillar-body">
+                            <div class="pillar-num">Pillar 02</div>
+                            <h3>Community Voices</h3>
+                            <p>Empowering travelers to share grounded insights and honest reviews across all seven provinces.</p>
+                        </div>
+                    </div>
+
+                    <div class="pillar-card">
+                        <div class="pillar-img-wrap">
+                            <img src="/bardiyanp.jpg" alt="Bardiya wilderness conservation">
+                        </div>
+                        <div class="pillar-body">
+                            <div class="pillar-num">Pillar 03</div>
+                            <h3>Mindful Exploration</h3>
+                            <p>Encouraging sustainable journeys that support conservation parks and heritage preservation.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <%- include('partials/footer') %>
 </body>
 </html>

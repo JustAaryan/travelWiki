@@ -1,20 +1,8 @@
-const express = require('express');
-const app = express()
-const axios = require('axios');
+const { destinations, provinces } = require("../src/destinations");
 
-
-
-module.exports.home = function (req,res){
-    // axios({
-    //     method: 'get',
-    //     url: 'https://jsonplaceholder.typicode.com/posts'
-    //   })
-    //     .then(function (response) {
-    //       console.log(response.data);
-    //       return res.render('index',{res_data:response.data});
-    //     });
-    // return ;
-
-    res.render('wiki');
-}
-
+module.exports.home = function (req, res) {
+    res.render("wiki", {
+        provinces,
+        destinations
+    });
+};

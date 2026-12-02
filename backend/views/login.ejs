@@ -3,23 +3,60 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login</title>
-    <link rel="stylesheet" href="/login.css">
+    <title>Sign In · travelWiki</title>
+    <link rel="stylesheet" href="/vita-theme.css">
+</head>
+<body>
+    <%- include('partials/navbar') %>
 
-</head> 
- <body>
-    <h2>Log In</h2>
-    <form action="/login.ejs" method="post">
-        <input type="text" name="name" placeholder="Username">
-        <input type="password" name="password" placeholder="Password">
-        <button type="submit" onclick="button()">Sign in</button>
-    </form>
-    <a href="/signup">Register</a>
-    <script>
-         function button() {
-            alert('Login successful');
-        }
+    <main class="auth-shell">
+        <section class="auth-panel">
+            <div class="auth-panel-inner">
+                <span class="eyebrow">Traveler Portal</span>
+                <h1 class="serif-display">Welcome <em>back</em>.</h1>
+                <p class="auth-subtitle">Sign in to review destinations and contribute to the travelWiki journal.</p>
 
-        </script>
+                <% if (registered) { %>
+                    <div class="alert-banner alert-success">
+                        Your account has been created. Please sign in to continue.
+                    </div>
+                <% } %>
+
+                <% if (error) { %>
+                    <div class="alert-banner alert-error" role="alert">
+                        <%= error %>
+                    </div>
+                <% } %>
+
+                <form action="/login.ejs" method="POST">
+                    <div class="form-group">
+                        <label for="login-name">Username</label>
+                        <input type="text" id="login-name" name="name" class="form-control" placeholder="Enter your username" autocomplete="username" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" name="password" class="form-control" placeholder="Enter your password" autocomplete="current-password" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width:100%; margin-top:6px;">
+                        Sign In
+                    </button>
+                </form>
+
+                <p style="margin-top:22px; font-size:0.9rem; color:var(--ink-muted); text-align:center;">
+                    New to travelWiki? <a href="/signup" style="color:var(--green-deep); font-weight:600; text-decoration:underline;">Create an account</a>
+                </p>
+            </div>
+        </section>
+
+        <aside class="auth-visual">
+            <img src="/kagbeni.jpg" alt="Kagbeni mountain trail in Mustang">
+            <div class="auth-quote">
+                <blockquote>&ldquo;Every valley holds a story waiting to be walked slowly.&rdquo;</blockquote>
+                <span style="font-size:0.86rem; opacity:0.85;">Kagbeni · Upper Mustang Gateway</span>
+            </div>
+        </aside>
+    </main>
 </body>
 </html>

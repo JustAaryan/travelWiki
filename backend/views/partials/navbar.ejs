@@ -1,0 +1,85 @@
+<header class="vita-header">
+    <nav class="vita-nav" aria-label="Primary Navigation">
+        <a href="/wiki" class="vita-brand">
+            <img src="/logo.png" alt="travelWiki logo">
+            <span class="vita-brand-text">
+                <span class="vita-brand-name">travelWiki</span>
+                <span class="vita-brand-sub">Nepal Sanctuary</span>
+            </span>
+        </a>
+
+        <ul class="vita-nav-links">
+            <li><a href="/wiki" class="<%= currentPath === '/' || currentPath === '/wiki' ? 'active' : '' %>">Home</a></li>
+            <li><a href="/blog.ejs" class="<%= currentPath === '/blog.ejs' || currentPath === '/places' ? 'active' : '' %>">Places</a></li>
+            <li><a href="/fesabout.ejs" class="<%= currentPath === '/fesabout.ejs' || currentPath === '/festivals' ? 'active' : '' %>">Festivals</a></li>
+            <li><a href="/socials.ejs" class="<%= currentPath === '/socials.ejs' || currentPath === '/about' ? 'active' : '' %>">About Us</a></li>
+        </ul>
+
+        <div class="vita-nav-actions">
+            <% if (user) { %>
+                <span class="vita-user-pill">
+                    <span class="vita-user-avatar"><%= user.charAt(0) %></span>
+                    <span><%= user %></span>
+                </span>
+                <form action="/logout" method="POST" style="display:inline;">
+                    <button type="submit" class="btn btn-secondary btn-sm">Sign Out</button>
+                </form>
+            <% } else { %>
+                <a href="/login.ejs" class="btn btn-secondary btn-sm">Sign In</a>
+                <a href="/signup" class="btn btn-primary btn-sm">Join Free</a>
+            <% } %>
+        </div>
+
+        <button class="vita-hamburger" id="mobileMenuOpen" aria-label="Open menu" type="button">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="3" y1="7" x2="21" y2="7"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="17" x2="21" y2="17"></line>
+            </svg>
+        </button>
+    </nav>
+</header>
+
+<div class="vita-mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="vita-mobile-top">
+        <span class="vita-brand-name" style="color: #F6F3EC;">travelWiki</span>
+        <button class="vita-mobile-close" id="mobileMenuClose" aria-label="Close menu" type="button">&times;</button>
+    </div>
+
+    <ul class="vita-mobile-links">
+        <li><a href="/wiki">Home</a></li>
+        <li><a href="/blog.ejs">Places</a></li>
+        <li><a href="/fesabout.ejs">Festivals</a></li>
+        <li><a href="/socials.ejs">About Us</a></li>
+    </ul>
+
+    <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <% if (user) { %>
+            <span class="vita-user-pill"><%= user %></span>
+            <form action="/logout" method="POST">
+                <button type="submit" class="btn btn-ivory">Sign Out</button>
+            </form>
+        <% } else { %>
+            <a href="/login.ejs" class="btn btn-ivory">Sign In</a>
+            <a href="/signup" class="btn btn-terracotta">Join Free</a>
+        <% } %>
+    </div>
+</div>
+
+<script>
+    (function () {
+        var openBtn = document.getElementById("mobileMenuOpen");
+        var closeBtn = document.getElementById("mobileMenuClose");
+        var drawer = document.getElementById("mobileDrawer");
+        if (openBtn && closeBtn && drawer) {
+            openBtn.addEventListener("click", function () {
+                drawer.classList.add("open");
+                drawer.setAttribute("aria-hidden", "false");
+            });
+            closeBtn.addEventListener("click", function () {
+                drawer.classList.remove("open");
+                drawer.setAttribute("aria-hidden", "true");
+            });
+        }
+    })();
+</script>

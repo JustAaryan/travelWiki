@@ -1,0 +1,55 @@
+<footer class="vita-footer">
+    <div class="vita-container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <img src="/logo.png" alt="travelWiki" style="width:36px; height:36px; border-radius:50%; background:#FCFBF8;">
+                    <span class="vita-brand-name" style="color:#F6F3EC;">travelWiki</span>
+                </div>
+                <p>Curating Nepal's Himalayan sanctuaries, sacred valleys, wildlife reserves, and timeless cultural festivals in one tranquil travel journal.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <ul>
+                    <li><a href="/wiki">Home</a></li>
+                    <li><a href="/blog.ejs">All Destinations</a></li>
+                    <li><a href="/fesabout.ejs">Festivals & Culture</a></li>
+                    <li><a href="/socials.ejs">About Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Iconic Regions</h4>
+                <ul>
+                    <li><a href="/blog.ejs?dp1=Province1&dp2=Sagarmatha+National+Park">Sagarmatha (Everest)</a></li>
+                    <li><a href="/blog.ejs?dp1=Province4&dp2=Pokhara">Pokhara Valley</a></li>
+                    <li><a href="/blog.ejs?dp1=Province5&dp2=Lumbini">Sacred Lumbini</a></li>
+                    <li><a href="/blog.ejs?dp1=Province3&dp2=Bhaktapur+Durbar+Square">Bhaktapur Heritage</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Traveler Account</h4>
+                <ul>
+                    <% if (user) { %>
+                        <li><span>Signed in as <strong><%= user %></strong></span></li>
+                        <li>
+                            <form action="/logout" method="POST" style="display:inline;">
+                                <button type="submit" style="background:none;border:none;color:#E4D8C4;cursor:pointer;padding:0;font-size:0.9rem;text-decoration:underline;">Sign Out</button>
+                            </form>
+                        </li>
+                    <% } else { %>
+                        <li><a href="/login.ejs">Sign In</a></li>
+                        <li><a href="/signup">Create Account</a></li>
+                    <% } %>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>&copy; <%= new Date().getFullYear() %> travelWiki &middot; Preserve the Past, Celebrate the Present.</span>
+            <span>Crafted for mindful Himalayan exploration</span>
+        </div>
+    </div>
+</footer>
