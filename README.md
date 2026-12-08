@@ -16,9 +16,9 @@ A Wikipedia-style travel guide to Nepal. Explore curated destinations and festiv
 docker pull justaaryan/travelwiki:latest
 
 docker compose up --build
-
-**The docker image downloads node dependencies required for the application and mongodb image and both the application and database are present in same private network**
 ```
+**The docker image downloads node dependencies required for the application and mongodb image and both the application and database are present in same private network**
+
 
 Then open **http://localhost:7000** in your browser.
 
@@ -27,7 +27,7 @@ To stop the app, press `Ctrl + C`, or run:
 ```bash
 docker compose down
 ```
-
+For the live demo version:
 > **Try it:** sign up with any username, or log in with the demo account `[Test]` / `[123456]`.
 
 ---
