@@ -6,12 +6,27 @@ A Wikipedia-style travel guide to Nepal. Explore curated destinations and festiv
 
 [🔗 Live Demo]([travelwiki.onrender.com]) · [🎥 Demo Video]([https://youtu.be/T9a80tcRP4U?si=PE7TtNaZsxrurXaE])
 
-## Run with Docker
--Requires Docker.
--Then:
--docker pull justaaryan/travelwiki:latest
--docker compose up --build
--Open http://localhost:7000
+## 🐳 Run with Docker
+
+**Prerequisites:** [Docker](https://www.docker.com/get-started) installed and running.
+
+### Option 1: Docker Compose (from source)
+
+```bash
+docker pull justaaryan/travelwiki:latest
+
+docker compose up --build
+
+**The docker image downloads node dependencies required for the application and mongodb image and both the application and database are present in same private network**
+```
+
+Then open **http://localhost:7000** in your browser.
+
+To stop the app, press `Ctrl + C`, or run:
+
+```bash
+docker compose down
+```
 
 > **Try it:** sign up with any username, or log in with the demo account `[Test]` / `[123456]`.
 
